@@ -1,1 +1,11 @@
-[{"name": "Aksh Sharma", "interest": "Data Science", "college_or_company": "Netflix", "experi": 2.0, "email": "aksht098@gmail.com", "skills": ["Python", "Pandas", "Numpy"]}, {"name": "Aksh Sharma", "interest": "Data Science", "college_or_company": "Netflix", "experi": 2.0, "email": "aksht098@gmail.com", "skills": ["Python", "Pandas", "Numpy"]}]
+[
+  {
+    "name": "Aksh Sharma",
+    "user_id": 1,
+    "interest": "AI Engineering",
+    "college_or_company": "MSI",
+    "experi": 1.3,
+    "email": "aksht098@gmail.com",
+    "skills": ["Silenium", "Docker", "Kubernetes"]
+  }
+]

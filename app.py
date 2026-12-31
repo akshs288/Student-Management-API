@@ -1,26 +1,48 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 import json
+
 
 app = FastAPI()
 
+def load_data():
+    with open("data.json","r") as g:
+        data = json.load(g)
+    return data
+
 @app.post('/users')
-def users(name:str,interest:str,college_or_company:str,experience:float,email:str,skills:list[str]):
-    with open("data.json","r") as f:
-        data = json.load(f)
+def users(user_id:int,name:str,interest:str,college_or_company:str,experience:float,email:str,skills:list[str]):
     
+    data = load_data()
     student_data = {}
+    student_data["user_id"] = user_id
     student_data["name"] = name
     student_data["interest"] = interest
     student_data["college_or_company"] = college_or_company
     student_data['experi'] = experience
     student_data["email"] = email
     student_data["skills"] = skills
-        
+
     data.append(student_data)
-        
+    
     with open("data.json","w") as g:
         json.dump(data,g)
 
     return data
-users("Aksh Sharma","Data Science","Netflix",2.0,"aksht098@gmail.com",['Python','Pandas','Numpy'])
+
+@app.get("/users/{user_id}")
+def get_detail(user_id:int):
+    data = load_data()
+
+    for i in data:
+        if i["user_id"] == user_id:
+            return i
+    else:
+        raise HTTPException(404,"User is ")
+
+@app.delete("/users/{user_id}")
+def delete_record(user_id):
+    pass
+
+
+
 
