@@ -9,6 +9,10 @@ def load_data():
         data = json.load(g)
     return data
 
+def save_data(data):
+    with open("data.json","w") as g:
+        json.dump(data,g)
+
 @app.post('/users')
 def users(user_id:int,name:str,interest:str,college_or_company:str,experience:float,email:str,skills:list[str]):
     
@@ -41,8 +45,15 @@ def get_detail(user_id:int):
 
 @app.delete("/users/{user_id}")
 def delete_record(user_id):
-    pass
+    updated_data = []
+    data_loaded = load_data()
+    for i in data_loaded:
+        if i["user_id"] != user_id:
+            updated_data.append(i)
 
-
+    if len(updated_data) == len(data_loaded):
+        raise HTTPException(status_code=404,detail="Not found the details")
+    
+    save_data(updated_data)
 
 
